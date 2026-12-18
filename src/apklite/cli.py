@@ -1,4 +1,4 @@
-"""Typer CLI entrypoint for apkguard."""
+"""Typer CLI entrypoint for apklite."""
 
 from __future__ import annotations
 
@@ -8,15 +8,15 @@ from typing import Optional
 import typer
 from rich.console import Console
 
-from apkguard import __version__
-from apkguard.analyzer import scan_apk
-from apkguard.exporters import format_html, format_pdf, format_txt
-from apkguard.models import FailThreshold, OutputFormat, ScanMode
-from apkguard.reporting import format_json, render_banner, render_terminal
-from apkguard.scoring import should_fail
+from apklite import __version__
+from apklite.analyzer import scan_apk
+from apklite.exporters import format_html, format_pdf, format_txt
+from apklite.models import FailThreshold, OutputFormat, ScanMode
+from apklite.reporting import format_json, render_banner, render_terminal
+from apklite.scoring import should_fail
 
 app = typer.Typer(
-    name="apkguard",
+    name="apklite",
     help="Fast, zero-Docker static security scanner for Android APKs.",
     add_completion=False,
 )
@@ -24,7 +24,7 @@ app = typer.Typer(
 
 def _version_callback(value: bool) -> None:
     if value:
-        typer.echo(f"apkguard {__version__}")
+        typer.echo(f"apklite {__version__}")
         raise typer.Exit()
 
 
@@ -37,10 +37,10 @@ def main(
         "-v",
         callback=_version_callback,
         is_eager=True,
-        help="Show apkguard version and exit.",
+        help="Show apklite version and exit.",
     ),
 ) -> None:
-    """apkguard CLI root command."""
+    """apklite CLI root command."""
     if ctx.invoked_subcommand is None:
         render_banner(show_welcome=True)
 
@@ -113,7 +113,7 @@ def scan(
     elif output_format == OutputFormat.TXT:
         _write_text_output(format_txt(report), output, "TXT", err_console)
     elif output_format == OutputFormat.PDF:
-        pdf_dest = output or Path(f"{apk_path.stem}-apkguard-report.pdf")
+        pdf_dest = output or Path(f"{apk_path.stem}-apklite-report.pdf")
         pdf_dest.parent.mkdir(parents=True, exist_ok=True)
         pdf_dest.write_bytes(format_pdf(report))
         err_console.print(f"[green]PDF report written to[/green] {pdf_dest}")

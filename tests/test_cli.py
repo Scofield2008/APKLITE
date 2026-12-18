@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 from typer.testing import CliRunner
 
-from apkguard.cli import app
-from apkguard.models import Finding, ScanMetadata, ScanMode, ScanReport, Severity
+from apklite.cli import app
+from apklite.models import Finding, ScanMetadata, ScanMode, ScanReport, Severity
 
 runner = CliRunner()
 
@@ -51,7 +51,7 @@ def test_cli_json_output_and_fail_on_gating(tmp_path: Path):
     dummy_apk.write_bytes(b"PK\x03\x04dummy")
     out_json = tmp_path / "report.json"
 
-    with patch("apkguard.cli.scan_apk", return_value=_sample_report()):
+    with patch("apklite.cli.scan_apk", return_value=_sample_report()):
         ok_result = runner.invoke(
             app,
             ["scan", str(dummy_apk), "--format", "json", "--fail-on", "critical"],
@@ -83,10 +83,10 @@ def test_cli_terminal_mode_output(tmp_path: Path):
     dummy_apk = tmp_path / "demo.apk"
     dummy_apk.write_bytes(b"PK\x03\x04dummy")
 
-    with patch("apkguard.cli.scan_apk", return_value=_sample_report(ScanMode.TRIAGE)):
+    with patch("apklite.cli.scan_apk", return_value=_sample_report(ScanMode.TRIAGE)):
         result = runner.invoke(app, ["scan", str(dummy_apk), "--mode", "triage"])
         assert result.exit_code == 0
-        assert "apkguard" in result.stdout
+        assert "apklite" in result.stdout
         assert "MAN-003" in result.stdout
         assert "--format html" in result.stdout or "-f html" in result.stdout
 
@@ -94,7 +94,7 @@ def test_cli_terminal_mode_output(tmp_path: Path):
 def test_render_terminal_cp1252_safe():
     import io
     from rich.console import Console
-    from apkguard.reporting import render_terminal
+    from apklite.reporting import render_terminal
 
     buf = io.BytesIO()
     wrapper = io.TextIOWrapper(buf, encoding="cp1252", errors="strict")
@@ -113,11 +113,14 @@ def test_cli_html_pdf_txt_exports(tmp_path: Path):
     out_pdf = tmp_path / "report.pdf"
     out_txt = tmp_path / "report.txt"
 
-    with patch("apkguard.cli.scan_apk", return_value=_sample_report()):
+    with patch("apklite.cli.scan_apk", return_value=_sample_report()):
         r_html = runner.invoke(app, ["scan", str(dummy_apk), "-f", "html", "-o", str(out_html)])
         assert r_html.exit_code == 0
         html_body = out_html.read_text(encoding="utf-8")
         assert "<!DOCTYPE html>" in html_body
+        assert "<title>apklite Report" in html_body
+        assert "<svg" in html_body
+        assert "#16a34a" in html_body
         assert "MAN-003" in html_body
 
         r_pdf = runner.invoke(app, ["scan", str(dummy_apk), "-f", "pdf", "-o", str(out_pdf)])

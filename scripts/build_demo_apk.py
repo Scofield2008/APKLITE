@@ -1,4 +1,4 @@
-"""Build a self-contained, valid vulnerable demo APK for testing apkguard.
+"""Build a self-contained, valid vulnerable demo APK for testing apklite.
 
 The generated APK contains synthetic test artifacts only (no real secrets)
 and is structured so androguard parses its binary AndroidManifest.xml, DEX
@@ -84,7 +84,7 @@ def build_binary_manifest() -> bytes:
         (
             "manifest",
             [
-                (None, "package", 0x03, intern("com.example.apkguarddemo")),
+                (None, "package", 0x03, intern("com.example.apklitedemo")),
                 (ns_uri, "versionCode", 0x10, 42),
                 (ns_uri, "versionName", 0x03, intern("1.4.2-demo")),
             ],
@@ -120,7 +120,7 @@ def build_binary_manifest() -> bytes:
                 (
                     "application",
                     [
-                        (ns_uri, "label", 0x03, intern("ApkGuard Demo")),
+                        (ns_uri, "label", 0x03, intern("ApkLite Demo")),
                         (ns_uri, "debuggable", 0x12, 0xFFFFFFFF),
                         (ns_uri, "allowBackup", 0x12, 0xFFFFFFFF),
                         (ns_uri, "usesCleartextTraffic", 0x12, 0xFFFFFFFF),
@@ -413,7 +413,7 @@ def _sign_jar_v1(entries: dict[str, bytes]) -> dict[str, bytes]:
         .sign(key, hashes.SHA256())
     )
 
-    manifest_lines = ["Manifest-Version: 1.0", "Created-By: apkguard demo builder", ""]
+    manifest_lines = ["Manifest-Version: 1.0", "Created-By: apklite demo builder", ""]
     sf_entries: list[str] = []
     for name, content in sorted(entries.items()):
         digest_b64 = base64.b64encode(hashlib.sha256(content).digest()).decode("ascii")
@@ -431,7 +431,7 @@ def _sign_jar_v1(entries: dict[str, bytes]) -> dict[str, bytes]:
     sf_bytes = (
         "Signature-Version: 1.0\r\n"
         f"SHA-256-Digest-Manifest: {manifest_sha256}\r\n"
-        "Created-By: apkguard demo builder\r\n\r\n"
+        "Created-By: apklite demo builder\r\n\r\n"
         + "".join(sf_entries)
     ).encode("utf-8")
 
@@ -458,10 +458,10 @@ def build_demo_apk(output_path: Path) -> Path:
     )
     dex_bytes = build_minimal_dex(
         [
-            "Lcom/example/apkguarddemo/MainActivity;",
+            "Lcom/example/apklitedemo/MainActivity;",
             "AKIAIOSFODNN7EXAMPLE",
             "AIzaSyDummyKey1234567890abcdefghijklmno",
-            "https://apkguard-demo-app.firebaseio.com/users.json",
+            "https://apklite-demo-app.firebaseio.com/users.json",
             "http://api.insecure-demo.example.com/v1/login",
             "http://schemas.android.com/apk/res/android",
             demo_jwt,

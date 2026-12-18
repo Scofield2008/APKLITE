@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
-from apkguard.models import Finding, ScanMode, Severity
+from apklite.models import Finding, ScanMode, Severity
 
 if TYPE_CHECKING:
     from androguard.core.apk import APK

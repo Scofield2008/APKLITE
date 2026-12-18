@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="apklite shield with light logo">
+  <defs>
+    <linearGradient id="apklite-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="55%" stop-color="#16a34a" />
+      <stop offset="100%" stop-color="#15803d" />
+    </linearGradient>
+    <radialGradient id="apklite-glow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#f0fdf4" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#86efac" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#16a34a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path d="M32 5 L54 14 V31 C54 45.5 44.5 55.5 32 60 C19.5 55.5 10 45.5 10 31 V14 Z"
+        fill="url(#apklite-shield)" stroke="#86efac" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="32" cy="30" r="18" fill="url(#apklite-glow)" />
+  <g stroke="#dcfce7" stroke-width="2.2" stroke-linecap="round" opacity="0.92">
+    <line x1="32" y1="13" x2="32" y2="18" />
+    <line x1="32" y1="42" x2="32" y2="47" />
+    <line x1="17" y1="30" x2="22" y2="30" />
+    <line x1="42" y1="30" x2="47" y2="30" />
+    <line x1="21.5" y1="19.5" x2="25" y2="23" />
+    <line x1="39" y1="37" x2="42.5" y2="40.5" />
+    <line x1="42.5" y1="19.5" x2="39" y2="23" />
+    <line x1="25" y1="37" x2="21.5" y2="40.5" />
+  </g>
+  <path d="M32 20 L35 27 L42 30 L35 33 L32 40 L29 33 L22 30 L29 27 Z" fill="#f0fdf4" />
+  <circle cx="32" cy="30" r="3" fill="#bbf7d0" />
+</svg>

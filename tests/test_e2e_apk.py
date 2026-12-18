@@ -4,9 +4,9 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from apkguard.analyzer import scan_apk
-from apkguard.cli import app
-from apkguard.models import ScanMode
+from apklite.analyzer import scan_apk
+from apklite.cli import app
+from apklite.models import ScanMode
 
 runner = CliRunner()
 DEMO_APK = Path(__file__).resolve().parents[1] / "examples" / "demo-vulnerable.apk"
@@ -16,7 +16,7 @@ def test_welcome_banner_prints_logo_and_options():
     result = runner.invoke(app, [])
     assert result.exit_code == 0
     assert "Static Android APK Security Scanner" in result.stdout
-    assert "apkguard scan" in result.stdout
+    assert "apklite scan" in result.stdout
     assert "--fail-on" in result.stdout
 
 
@@ -31,7 +31,7 @@ def test_end_to_end_scan_demo_apk_release_and_triage():
     assert DEMO_APK.is_file(), f"Missing demo APK at {DEMO_APK}"
 
     release_report = scan_apk(DEMO_APK, mode=ScanMode.RELEASE)
-    assert release_report.metadata.package_name == "com.example.apkguarddemo"
+    assert release_report.metadata.package_name == "com.example.apklitedemo"
     assert release_report.metadata.signing_schemes == ["v1"]
     assert release_report.risk_score == 100
 

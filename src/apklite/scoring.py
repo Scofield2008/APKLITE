@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from apkguard.models import FailThreshold, Finding, ScanMode, Severity
+from apklite.models import FailThreshold, Finding, ScanMode, Severity
 
 _BASE_WEIGHTS: dict[Severity, float] = {
     Severity.CRITICAL: 25.0,

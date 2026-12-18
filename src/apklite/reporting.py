@@ -1,4 +1,4 @@
-"""Neatly arranged, informative terminal and JSON report formatters for apkguard."""
+"""Neatly arranged, informative terminal and JSON report formatters for apklite."""
 
 from __future__ import annotations
 
@@ -11,17 +11,18 @@ from rich.markup import escape
 from rich.table import Table
 from rich.text import Text
 
-from apkguard import __version__
-from apkguard.exporters import format_size
-from apkguard.models import Finding, ScanReport, Severity
+from apklite import __version__
+from apklite.exporters import format_size
+from apklite.models import Finding, ScanReport, Severity
 
-_SHIELD_LINES: Final[tuple[str, ...]] = (
-    "  .=========.",
-    "  |   / \\   |",
-    "  |  | + |  |",
-    "   \\  \\ /  /",
-    "    '.   .'",
-    "      '.'",
+_SHIELD_LINES: Final[tuple[tuple[tuple[str, str], ...], ...]] = (
+    (("     \\ | /", "bold bright_green"),),
+    (("  .=========.", "bold green"),),
+    (("  |", "bold green"), ("  \\ | /  ", "bold bright_green"), ("|", "bold green")),
+    (("  |", "bold green"), (" --(*)-- ", "bold bright_green"), ("|", "bold green")),
+    (("   \\", "bold green"), (" / | \\ ", "bold bright_green"), ("/", "bold green")),
+    (("    '.   .'", "bold green"),),
+    (("      '.'", "bold green"),),
 )
 
 # Brand color: green
@@ -58,12 +59,13 @@ def format_json(report: ScanReport) -> str:
 
 
 def render_banner(console: Console | None = None, show_welcome: bool = False) -> None:
-    """Print the green apkguard shield logo and neatly aligned CLI options."""
+    """Print the green apklite shield-with-light logo and neatly aligned CLI options."""
     target = console or Console()
 
     right_text = [
         "",
-        f"[bold green]apkguard[/bold green] [dim]v{__version__}[/dim]",
+        "",
+        f"[bold green]apklite[/bold green] [dim]v{__version__}[/dim]",
         "[dim]Static Android APK Security Scanner[/dim]",
         "[dim]Zero-Docker  |  Pre-Release & Malware Triage[/dim]",
         "",
@@ -71,9 +73,13 @@ def render_banner(console: Console | None = None, show_welcome: bool = False) ->
     ]
 
     target.print()
-    for shield_line, info_line in zip(_SHIELD_LINES, right_text):
+    for shield_segments, info_line in zip(_SHIELD_LINES, right_text):
         line = Text()
-        line.append(f"{shield_line:<15}", style="bold green")
+        raw_len = sum(len(part) for part, _ in shield_segments)
+        for part, style in shield_segments:
+            line.append(part, style=style)
+        if raw_len < 15:
+            line.append(" " * (15 - raw_len))
         line.append("  ")
         if info_line:
             target.print(line, end="")
@@ -97,7 +103,7 @@ def render_banner(console: Console | None = None, show_welcome: bool = False) ->
     options_table.add_column("Values", style="dim", no_wrap=True)
     options_table.add_column("Description", overflow="fold")
 
-    options_table.add_row("apkguard scan <apk>", "<file>", "Scan an APK statically")
+    options_table.add_row("apklite scan <apk>", "<file>", "Scan an APK statically")
     options_table.add_row("-m, --mode", "release | triage", "Pre-release audit or SOC triage")
     options_table.add_row("-f, --format", "terminal|json|html|pdf|txt", "Output format (default: terminal)")
     options_table.add_row("--fail-on", "critical|high|medium|low", "Exit 1 if threshold is met")
@@ -109,10 +115,10 @@ def render_banner(console: Console | None = None, show_welcome: bool = False) ->
     examples = Table.grid(padding=(0, 2))
     examples.add_column(style="bold green", no_wrap=True)
     examples.add_column()
-    examples.add_row("Examples", "apkguard scan app.apk")
-    examples.add_row("", "apkguard scan app.apk -m triage")
-    examples.add_row("", "apkguard scan app.apk -f html -o report.html")
-    examples.add_row("", "apkguard scan app.apk -f pdf  -o report.pdf")
+    examples.add_row("Examples", "apklite scan app.apk")
+    examples.add_row("", "apklite scan app.apk -m triage")
+    examples.add_row("", "apklite scan app.apk -f html -o report.html")
+    examples.add_row("", "apklite scan app.apk -f pdf  -o report.pdf")
     target.print(examples)
     target.print()
 
@@ -133,7 +139,7 @@ def _print_compact_header(console: Console, report: ScanReport) -> None:
         style=_RISK_BADGE_STYLES.get(report.risk_rating, "bold"),
     )
 
-    console.print(f"[bold green]apkguard[/bold green] [dim]v{report.version}[/dim]")
+    console.print(f"[bold green]apklite[/bold green] [dim]v{report.version}[/dim]")
     console.rule(characters="-", style="green")
 
     grid = Table.grid(padding=(0, 2))
@@ -244,9 +250,9 @@ def render_terminal(
     export_grid = Table.grid(padding=(0, 2))
     export_grid.add_column(style="bold green", width=8, no_wrap=True)
     export_grid.add_column(style="dim")
-    export_grid.add_row("Export", f"apkguard scan {apk_name} -f html -o report.html")
-    export_grid.add_row("", f"apkguard scan {apk_name} -f pdf  -o report.pdf")
-    export_grid.add_row("", f"apkguard scan {apk_name} -f txt  -o report.txt")
+    export_grid.add_row("Export", f"apklite scan {apk_name} -f html -o report.html")
+    export_grid.add_row("", f"apklite scan {apk_name} -f pdf  -o report.pdf")
+    export_grid.add_row("", f"apklite scan {apk_name} -f txt  -o report.txt")
     target_console.print(export_grid)
 
     return target_console.export_text()

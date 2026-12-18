@@ -1,7 +1,7 @@
-"""Unit tests for apkguard risk scoring, sorting, and CI/CD gating."""
+"""Unit tests for apklite risk scoring, sorting, and CI/CD gating."""
 
-from apkguard.models import FailThreshold, Finding, ScanMode, Severity
-from apkguard.scoring import (
+from apklite.models import FailThreshold, Finding, ScanMode, Severity
+from apklite.scoring import (
     calculate_risk_score,
     count_by_severity,
     rating_from_score,

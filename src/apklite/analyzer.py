@@ -6,12 +6,12 @@ import zipfile
 from pathlib import Path
 from typing import Callable
 
-from apkguard.models import Finding, ScanMetadata, ScanMode, ScanReport
-from apkguard.scanners.manifest import scan_manifest
-from apkguard.scanners.obfuscation import scan_obfuscation
-from apkguard.scanners.secrets import scan_apk_secrets
-from apkguard.scanners.signature import scan_signature
-from apkguard.scoring import (
+from apklite.models import Finding, ScanMetadata, ScanMode, ScanReport
+from apklite.scanners.manifest import scan_manifest
+from apklite.scanners.obfuscation import scan_obfuscation
+from apklite.scanners.secrets import scan_apk_secrets
+from apklite.scanners.signature import scan_signature
+from apklite.scoring import (
     calculate_risk_score,
     count_by_severity,
     rating_from_score,

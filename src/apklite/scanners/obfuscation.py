@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
-from apkguard.models import Finding, ScanMode, Severity
+from apklite.models import Finding, ScanMode, Severity
 
 if TYPE_CHECKING:
     from androguard.core.apk import APK

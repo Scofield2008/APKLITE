@@ -3,14 +3,14 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "apkguard"
+name = "apklite"
 version = "0.1.0"
 description = "A fast, zero-Docker static security scanner for Android APKs built for SOC/malware triage and developer pre-release auditing."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "apkguard contributors" },
+    { name = "apklite contributors" },
 ]
 keywords = ["android", "apk", "security", "static-analysis", "malware-triage", "masvs"]
 classifiers = [
@@ -38,7 +38,7 @@ dev = [
 ]
 
 [project.scripts]
-apkguard = "apkguard.cli:app"
+apklite = "apklite.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]

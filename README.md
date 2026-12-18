@@ -1,13 +1,15 @@
 <div align="center">
 
-# apkguard
+<img src="assets/logo.svg" alt="apklite shield with light logo" width="84" />
+
+# apklite
 
 Static security scanner for Android APKs. Pure Python, zero Docker, built for SOC malware triage and pre-release audits.
 
-[![Python](https://img.shields.io/badge/python-3.10%2B-1f6feb?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![CI](https://img.shields.io/github/actions/workflow/status/Scofield2008/apkguard/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Scofield2008/apkguard/actions)
-[![OWASP MASVS](https://img.shields.io/badge/OWASP-MASVS-0f172a?style=flat-square)](https://mas.owasp.org/MASVS/)
-[![Docker](https://img.shields.io/badge/docker-none-2ea043?style=flat-square)](https://github.com/Scofield2008/apkguard)
+[![Python](https://img.shields.io/badge/python-3.10%2B-16a34a?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![CI](https://img.shields.io/github/actions/workflow/status/Scofield2008/apklite/ci.yml?branch=main&style=flat-square&label=CI&color=22c55e)](https://github.com/Scofield2008/apklite/actions)
+[![OWASP MASVS](https://img.shields.io/badge/OWASP-MASVS-15803d?style=flat-square)](https://mas.owasp.org/MASVS/)
+[![Docker](https://img.shields.io/badge/docker-none-22c55e?style=flat-square)](https://github.com/Scofield2008/apklite)
 
 </div>
 
@@ -15,7 +17,7 @@ Runs directly on `androguard`, `typer`, and `rich`. No containers, no Android SD
 
 ## Scanners
 
-Everything lives under `src/apkguard/scanners/` and maps findings to OWASP MASVS with a 0–100 risk score:
+Everything lives under `src/apklite/scanners/` and maps findings to OWASP MASVS with a 0–100 risk score:
 
 | Module | What it checks |
 | --- | --- |
@@ -32,8 +34,8 @@ Everything lives under `src/apkguard/scanners/` and maps findings to OWASP MASVS
 ## Install
 
 ```bash
-git clone [https://github.com/Scofield2008/apkguard.git](https://github.com/Scofield2008/apkguard.git)
-cd apkguard
+git clone https://github.com/Scofield2008/apklite.git
+cd apklite
 python -m venv .venv
 
 # Windows (PowerShell)

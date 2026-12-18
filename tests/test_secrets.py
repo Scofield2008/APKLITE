@@ -1,7 +1,7 @@
 """Unit tests for regex secret detection and plaintext HTTP URL filtering."""
 
-from apkguard.models import Severity
-from apkguard.scanners.secrets import is_noisy_http_url, redact_secret, scan_text_for_secrets
+from apklite.models import Severity
+from apklite.scanners.secrets import is_noisy_http_url, redact_secret, scan_text_for_secrets
 
 
 def test_detects_aws_keys_and_redacts_evidence():

@@ -2,9 +2,9 @@
 
 from lxml import etree
 
-from apkguard.models import Severity
-from apkguard.scanners.manifest import analyze_manifest_xml
-from apkguard.scanners.signature import evaluate_certificate_findings
+from apklite.models import Severity
+from apklite.scanners.manifest import analyze_manifest_xml
+from apklite.scanners.signature import evaluate_certificate_findings
 
 
 def test_manifest_flags_misconfigurations_exported_components_and_combos():

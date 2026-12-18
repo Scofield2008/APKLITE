@@ -1,4 +1,4 @@
-"""Core data models for apkguard findings, metadata, and scan reports."""
+"""Core data models for apklite findings, metadata, and scan reports."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
-from apkguard import __version__
+from apklite import __version__
 
 
 class Severity(str, Enum):
@@ -129,7 +129,7 @@ class ScanMetadata:
 
 @dataclass(slots=True)
 class ScanReport:
-    """Complete scan report produced by apkguard."""
+    """Complete scan report produced by apklite."""
 
     mode: ScanMode
     metadata: ScanMetadata
@@ -137,7 +137,7 @@ class ScanReport:
     risk_rating: str
     severity_counts: dict[str, int]
     findings: list[Finding]
-    tool: str = "apkguard"
+    tool: str = "apklite"
     version: str = __version__
 
     def to_dict(self) -> dict[str, Any]:
